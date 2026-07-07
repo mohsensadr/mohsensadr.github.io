@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohsen Sadr</title>
+    <title>Dr. Mohsen Sadr</title>
 
     <script type="text/x-mathjax-config">
         MathJax.Hub.Config({
@@ -796,15 +796,15 @@
 
     <div class="hero">
         <img src="profile2_circle2.png" alt="Mohsen Sadr" class="hero-avatar">
-        <h1>Mohsen Sadr</h1>
+        <h1>Dr. Mohsen Sadr</h1>
     </div>
 
     <div class="content-wrapper">
 
     <section id="about">
         <h2>About Me</h2>
-        <p>I am an applied mathematician working at the intersection of computational physics, statistical modeling, and machine learning. I am passionate about bringing AI-based solutions from physics-aware agents to data-driven surrogate models into the fusion energy and space travel industries, with the goal of dramatically accelerating engineering design cycles.</p>
-        <p>Currently, I am a Founder Fellow at the Paul Scherrer Institute (PSI) and a Research Affiliate at MIT. At PSI (2023&ndash;2025), I worked on optimal transport and collaborated with <strong>Dr. Andreas Adelmann</strong> on scaling <a href="https://github.com/OPALX-project/OPALX">OPALX</a>&mdash;a particle accelerator simulation library&mdash;for exascale HPC platforms. At MIT (2021&ndash;2023), I worked with <strong>Prof. Nicolas Hadjiconstantinou</strong> on general-purpose variance-reduced Monte Carlo methods for kinetic equations. Prior to that, I was a postdoc with <strong>Prof. Laurent Villard</strong> at the Swiss Plasma Center (EPFL), contributing to <a href="https://www.epfl.ch/research/domains/swiss-plasma-center/research/theory/codes/research_theory_codes_orb5/">ORB5</a>, a gyrokinetic particle-in-cell code for confined plasma simulations. I received my PhD in Applied Mathematics from RWTH Aachen University, advised by <strong>Prof. Manuel Torrilhon</strong> and <strong>Prof. Hossein Gorji</strong>, where my <a href="https://doi.org/10.18154/RWTH-2020-07249">dissertation</a> focused on efficient Monte Carlo methods for dense gas, liquid, and phase-transition kinetics.</p>
+        <p>I am an applied mathematician working at the intersection of computational physics and AI with the goal of  dramatically accelerating engineering design cycles.</p>
+        <p>Currently, I am the Founder of PAI Dynamics and a Research Affiliate at MIT. At PSI (2023&ndash;2025), I worked on optimal transport and collaborated with <strong>Dr. Andreas Adelmann</strong> on scaling <a href="https://github.com/OPALX-project/OPALX">OPALX</a>&mdash;a particle accelerator simulation library&mdash;for exascale HPC platforms. At MIT (2021&ndash;2023), I worked with <strong>Prof. Nicolas Hadjiconstantinou</strong> on general-purpose variance-reduced Monte Carlo methods for kinetic equations. Prior to that, I was a postdoc with <strong>Prof. Laurent Villard</strong> at the Swiss Plasma Center (EPFL), contributing to <a href="https://www.epfl.ch/research/domains/swiss-plasma-center/research/theory/codes/research_theory_codes_orb5/">ORB5</a>, a gyrokinetic particle-in-cell code for confined plasma simulations. I received my PhD in Applied Mathematics from RWTH Aachen University, advised by <strong>Prof. Manuel Torrilhon</strong> and <strong>Prof. Hossein Gorji</strong>, where my <a href="https://doi.org/10.18154/RWTH-2020-07249">dissertation</a> focused on efficient Monte Carlo methods for dense gas, liquid, and phase-transition kinetics.</p>
     </section>
 
     <section id="news">
@@ -892,6 +892,11 @@
         <h2>Experience</h2>
         <ul class="timeline">
             <li>
+                <div class="role">Founder</div>
+                <div class="org">PAI Dynamics</div>
+                <div class="date">February 2026 &ndash; present</div>
+            </li>
+            <li>
                 <div class="role">Founder Fellow</div>
                 <div class="org">Paul Scherrer Institute (ETH-domain) &mdash; Scientific Computing, Theory and Data</div>
                 <div class="date">February 2026 &ndash; present</div>
@@ -943,6 +948,7 @@
     <section id="awards">
         <h2>Awards &amp; Honors</h2>
         <ul>
+            <li>10k CHF for Stage 1 of Venture Kick for PAI Dynamics project in 2026.</li>
             <li>100k CHF for Founder Fellowship grant from Paul Scherrer Institute and QBIT Capital in 2026.</li>
             <li>1.2m Euro for a project from EUROfusion and SNSF (consortium of national fusion research institutes) in 2021 (associated).</li>
             <li>100k Euro with national Walter Benjamin scholarship offered by German Research Foundation (DFG) in 2020.</li>
