@@ -225,6 +225,10 @@
 
     .project h3 {
       margin-top: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
     }
 
     p {
@@ -298,6 +302,20 @@
     .timeline .org {
       color: var(--color-text-secondary);
       font-size: 0.925rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .org-logo {
+      height: 32px;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      border-radius: 2px;
+      flex-shrink: 0;
+      vertical-align: middle;
     }
 
     .timeline .date {
@@ -454,6 +472,16 @@
       color: #fff;
     }
 
+    .badge-company {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-company:hover {
+      background: #15803d;
+      color: #fff;
+    }
+
     /* ── Teaching ── */
     section#teaching h3 {
       font-size: 0.95rem;
@@ -520,6 +548,10 @@
       font-weight: 600;
       margin: 0 0 0.35rem 0;
       line-height: 1.4;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     .news-content h3 a {
@@ -642,13 +674,16 @@
       background: #000;
     }
 
-    .video-container iframe {
+    .video-container iframe,
+    .video-container video {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       border: none;
+      background: #000;
+      object-fit: contain;
     }
 
     .responsive-img {
@@ -803,51 +838,63 @@
 
     <section id="about">
         <h2>About Me</h2>
-        <p>I am an applied mathematician working at the intersection of computational physics and AI with the goal of  dramatically accelerating engineering design cycles.</p>
-        <p>Currently, I am the Founder of PAI Dynamics and a Research Affiliate at MIT. At PSI (2023&ndash;2025), I worked on optimal transport and collaborated with <strong>Dr. Andreas Adelmann</strong> on scaling <a href="https://github.com/OPALX-project/OPALX">OPALX</a>&mdash;a particle accelerator simulation library&mdash;for exascale HPC platforms. At MIT (2021&ndash;2023), I worked with <strong>Prof. Nicolas Hadjiconstantinou</strong> on general-purpose variance-reduced Monte Carlo methods for kinetic equations. Prior to that, I was a postdoc with <strong>Prof. Laurent Villard</strong> at the Swiss Plasma Center (EPFL), contributing to <a href="https://www.epfl.ch/research/domains/swiss-plasma-center/research/theory/codes/research_theory_codes_orb5/">ORB5</a>, a gyrokinetic particle-in-cell code for confined plasma simulations. I received my PhD in Applied Mathematics from RWTH Aachen University, advised by <strong>Prof. Manuel Torrilhon</strong> and <strong>Prof. Hossein Gorji</strong>, where my <a href="https://doi.org/10.18154/RWTH-2020-07249">dissertation</a> focused on efficient Monte Carlo methods for dense gas, liquid, and phase-transition kinetics.</p>
+        <p>I'm an applied mathematician and the founder of <a href="https://paidynamics.ch" target="_blank">PAI Dynamics</a>, building physics-based agentic AI that delivers solutions for the fusion energy and space industries. Before founding the Startup, I spent a decade building high-performance simulation and machine-learning software at MIT, the Paul Scherrer Institute, and the Swiss Plasma Center (EPFL) for national research programs.</p>
     </section>
 
     <section id="news">
         <h2>News</h2>
         <div class="news-item">
             <div class="news-date">
+                <span class="month">Jul</span>
+                <span class="year">2026</span>
+            </div>
+            <div class="news-content">
+                <h3><img src="logos/paidynamics.png" alt="PAI Dynamics logo" class="org-logo"><a href="https://www.venturekick.ch/index.cfm?page=135400&profil_id=72733" target="_blank">PAI Dynamics wins Venture Kick Stage 1</a></h3>
+                <p>PAI Dynamics was awarded CHF 10,000 in Stage 1 of Venture Kick, Switzerland's leading start-up support program, to help advance our physics-based agentic AI platform for fusion energy and space design.</p>
+                <div class="news-source">
+                    <a href="https://www.venturekick.ch/index.cfm?page=135400&profil_id=72733" target="_blank">Venture Kick</a>
+                </div>
+            </div>
+        </div>
+        <div class="news-item">
+            <div class="news-date">
+                <span class="month">Jul</span>
+                <span class="year">2026</span>
+            </div>
+            <div class="news-content">
+                <h3>New preprint: ORB5X, built with Agentic AI</h3>
+                <p>Our paper &ldquo;ORB5X v1.0: a performance-portable global electromagnetic gyrokinetic PIC code in C++/Kokkos built using Agentic AI&rdquo; is now on arXiv. ORB5X is a modern C++17/Kokkos rewrite of the ORB5 gyrokinetic particle-in-cell code, developed at PAI Dynamics with PhysicsCode and delivered to the Swiss Plasma Center and Max Planck Institute for portable simulation of turbulence, transport, and energetic-particle dynamics in toroidal plasmas.</p>
+                <div class="news-source">
+                    <a href="https://arxiv.org/abs/2607.17363" target="_blank">arXiv</a>
+                    <a href="https://paidynamics.ch/orb5x/" target="_blank">ORB5X site</a>
+                </div>
+            </div>
+        </div>
+                <div class="news-item">
+            <div class="news-date">
+                <span class="month">June</span>
+                <span class="year">2026</span>
+            </div>
+            <div class="news-content">
+                <h3>EuroHPC compute grant</h3>
+                <p>ORB5X received its first EuroHPC Joint Undertaking allocation: 8,600 node-hours across five European systems &mdash; Leonardo BOOSTER (CINECA), LUMI-G (AMD GPUs), MareNostrum5 ACC (Barcelona Supercomputing Center), Karolina GPU (IT4Innovations), and the Discoverer petascale supercomputer.</p>
+                <div class="news-source">
+                    <a href="https://eurohpc-ju.europa.eu/" target="_blank">EuroHPC JU</a>
+                    <a href="https://paidynamics.ch/orb5x/" target="_blank">ORB5X site</a>
+                </div>
+            </div>
+        </div>
+        <div class="news-item">
+            <div class="news-date">
                 <span class="month">Feb</span>
                 <span class="year">2026</span>
             </div>
             <div class="news-content">
-                <h3><a href="https://www.psi.ch/en/news/media-releases/psi-founder-fellowship-for-ai-platform-and-solid-state-batteries" target="_blank">PSI Founder Fellowship for Physics-based AI Platform</a></h3>
-                <p>Awarded a PSI Founder Fellowship (up to 150,000 CHF) to develop an AI-based platform that accelerates and reduces the cost of physical simulations for fusion energy, aerospace, and semiconductor technologies. The fellowship includes coaching and advisory services from PSI's technology transfer team and external experts.</p>
+                <h3><img src="logos/psi.png" alt="PSI logo" class="org-logo"><a href="https://www.psi.ch/en/news/media-releases/psi-founder-fellowship-for-ai-platform-and-solid-state-batteries" target="_blank">PSI Founder Fellowship for Physics-based AI Platform</a></h3>
+                <p>Awarded a PSI Founder Fellowship (up to 150,000 CHF) to develop an AI-based platform that accelerates and reduces the cost of physical simulations for fusion energy and space technologies. The fellowship includes coaching and advisory services from PSI's technology transfer team and external experts.</p>
                 <div class="news-source">
                     <a href="https://www.psi.ch/en/news/media-releases/psi-founder-fellowship-for-ai-platform-and-solid-state-batteries" target="_blank">PSI Media Release</a>
                     <a href="https://www.news.admin.ch/fr/newnsb/HKgkaTivg50VFiCnQbqXn" target="_blank">Swiss Federal Government</a>
-                </div>
-            </div>
-        </div>
-        <div class="news-item">
-            <div class="news-date">
-                <span class="month">Feb</span>
-                <span class="year">2026</span>
-            </div>
-            <div class="news-content">
-                <h3><a href="https://arxiv.org/abs/2602.15041" target="_blank">New preprint: VR-PIC for Vlasov&ndash;Poisson equations</a></h3>
-                <p>Our paper &ldquo;VR-PIC: An entropic variance-reduction method for particle-in-cell solutions of the Vlasov&ndash;Poisson equation&rdquo; is now on arXiv. We extend the entropic variance reduction framework to the PIC method, achieving 1&ndash;4 orders of magnitude computational speedup in the low-signal regime while maintaining high accuracy.</p>
-                <div class="news-source">
-                    <a href="https://arxiv.org/abs/2602.15041" target="_blank">arXiv</a>
-                    <a href="https://github.com/mohsensadr/VRPIC" target="_blank">Code</a>
-                </div>
-            </div>
-        </div>
-        <div class="news-item">
-            <div class="news-date">
-                <span class="month">Oct</span>
-                <span class="year">2025</span>
-            </div>
-            <div class="news-content">
-                <h3><a href="https://openreview.net/forum?id=Az3mJ4d1eT" target="_blank">Paper accepted in Transactions on Machine Learning Research (TMLR)</a></h3>
-                <p>Our paper &ldquo;Data-Driven Discovery of PDEs via the Adjoint Method&rdquo; has been accepted in TMLR. We present an adjoint-based method for discovering governing PDEs from data, formulated as a PDE-constrained optimization problem with analytically derived gradients.</p>
-                <div class="news-source">
-                    <a href="https://openreview.net/forum?id=Az3mJ4d1eT" target="_blank">OpenReview</a>
-                    <a href="https://github.com/mohsensadr/DiscoverPDEAdjoint" target="_blank">Code</a>
                 </div>
             </div>
         </div>
@@ -857,35 +904,44 @@
         <h2>Projects</h2>
 
         <div class="project">
-            <h3>Non-equilibrium Multiphase Flows</h3>
-            <p>In this line of research, I designed a stochastic process for modeling short and long-range interactions of monatomic particles that follows the exact kinetic equation up to desired moments with a feasible computational complexity that scales linearly with the number of particles. For details on the developed method, see [<a href="#FPmultiphase">7</a>, <a href="#LongRange">8</a>, <a href="#DFP">9</a>]. These methods have been implemented in a particle-in-cell code called <a href="https://github.com/piclas-framework/piclas">PICLas</a>. As a showcase, here a simulation of Argon's density experiencing the spinodal decomposition is presented.</p>
+            <h3>PhysicsCode</h3>
+            <p>At PAI Dynamics, I am building PhysicsCode, a physics-aware agentic coding assistant for physics-based simulation and engineering software. It pairs frontier LLMs with domain knowledge of numerical methods, solver architectures, and HPC codebases so that scientists and engineers can iterate on simulation code through natural-language prompts. The clip below shows PhysicsCode implementing a particle-in-cell example end-to-end.</p>
             <div class="video-container">
-                <iframe src="spinodal_4.mp4" frameborder="0" allowfullscreen></iframe>
+                <video src="https://www.paidynamics.ch/video/recorded-physicscode-fast-ippl-example.mp4" controls muted preload="metadata" playsinline></video>
+            </div>
+            <div class="pub-links">
+                <a href="https://www.physicscode.ai" target="_blank">Try PhysicsCode</a>
+                <a href="https://github.com/PAIdynamics/code" target="_blank">GitHub</a>
             </div>
         </div>
 
         <div class="project">
-            <h3>Excitation of Confined Plasma</h3>
-            <p>Stabilizing a confined plasma in a fusion device is one of the main challenges in designing such a system. Often, it is worthwhile to study the growth/dissipation rates of modes of the system to better control the plasma. I have worked on excitation of Alfven modes in a confined plasma using a well-established particle-in-cell and gyrokinetic code called ORB5. As a showcase, electrostatic and magnetic potential fields are shown here where the mode of interest is successfully excited using a so-called antenna. For more details, see [<a href="#orb5">15</a>].</p>
-            <img src="excitation_alfven_mode_confined_plasma.png" alt="Visualization of excited Alfven modes" class="responsive-img">
-        </div>
-
-        <div class="project">
-            <h3>Variance Reduction Method</h3>
-            <p>One of the main challenges in interpreting the solution of statistical models is noise. I have developed a general-purpose and entropy-based variance reduction method for stochastic processes where the target density is around an equilibrium/control-variate density. In this project, I devised a consistent and least-biased evolution equation for the importance weights of the Boltzmann and Fokker-Planck equation. The following figures show the snapshot estimate of number density, bulk velocity, and temperature for the Sod-Shock tube test case. We also show how the noise varies with respect to the signal for the standard Monte Carlo and the introduced variance reduction method. For details, see [<a href="#VRPIC">4</a>], [<a href="#VRDSMC">5</a>] and [<a href="#VRFP">6</a>].</p>
-            <div class="img-grid">
-                <img src="n_nv10_shock3.png" alt="Number density for Sod-Shock tube test case">
-                <img src="U_nv10_shock3.png" alt="Bulk velocity for Sod-Shock tube test case">
-                <img src="T_nv10_shock3.png" alt="Temperature for Sod-Shock tube test case">
-                <img src="var_shock.png" alt="Noise variation vs signal for variance reduction">
+            <h3>ORB5X</h3>
+            <p>ORB5X is a performance-portable rewrite of the ORB5 gyrokinetic particle-in-cell code in modern C++17 with Kokkos, which I am developing at PAI Dynamics and delivering to the Swiss Plasma Center and Max Planck Institute. It is a global, electromagnetic, multi-species gyrokinetic code for first-principles simulation of turbulence, transport, and energetic-particle dynamics in toroidal plasmas, portable across laptops and heterogeneous supercomputers with NVIDIA and AMD GPU backends. The video below shows a simulation of plasma dynamics in a torus.</p>
+            <div class="video-container">
+                <video src="https://www.paidynamics.ch/videos/potsc_torus-plasma-web.mp4" controls muted preload="metadata" playsinline></video>
+            </div>
+            <div class="pub-links">
+                <a href="https://paidynamics.ch/orb5x/" target="_blank">ORB5X site</a>
+                <a href="https://orb5x-docs.pages.dev/" target="_blank">Documentation</a>
+                <a href="https://arxiv.org/abs/2607.17363" target="_blank">Paper</a>
             </div>
         </div>
 
         <div class="project">
-            <h3>Optimal Transport Problem</h3>
-            <p>Finding the optimal map/plan between marginals is one of the most attractive problems in applied mathematics with applications in data-driven modeling and Machine Learning. I am interested in devising new dynamical systems to solve this problem more efficiently than standard methods. This includes collision-based dynamics [<a href="#colOT">1</a>], orthogonal coupling dynamics [<a href="#OCD">2</a>], and moment-based methods [<a href="#WE">3</a>]. As a showcase, here I show the output of a generative model trained using the optimal map between the normal and four other marginals.</p>
-            <img src="5marginals.png" alt="Visualization of optimal transport for 5 marginals" class="responsive-img">
+            <h3>Non-equilibrium Multiphase Flows</h3>
+            <p>In this line of research, I designed a stochastic process for modeling short and long-range interactions of monatomic particles that follows the exact kinetic equation up to desired moments with a feasible computational complexity that scales linearly with the number of particles. These methods have been implemented in a particle-in-cell code called <a href="https://github.com/piclas-framework/piclas">PICLas</a>. As a showcase, here a simulation of Argon's density experiencing the spinodal decomposition is presented.</p>
+            <div class="video-container">
+                <video src="spinodal_4.mp4" controls muted preload="metadata" playsinline></video>
+            </div>
+            <div class="pub-links">
+                <a href="https://doi.org/10.1017/jfm.2021.461" target="_blank">JFM Paper</a>
+                <a href="https://doi.org/10.1016/j.jcp.2018.11.005" target="_blank">JCP Paper</a>
+                <a href="https://doi.org/10.1063/1.5004409" target="_blank">POF Paper</a>
+                <a href="https://github.com/mohsensadr/Monte-Carlo-Particle-Method" target="_blank">Code</a>
+            </div>
         </div>
+
     </section>
 
     <section id="experience">
@@ -893,32 +949,32 @@
         <ul class="timeline">
             <li>
                 <div class="role">Founder</div>
-                <div class="org">PAI Dynamics</div>
+                <div class="org"><img src="logos/paidynamics.png" alt="PAI Dynamics logo" class="org-logo">PAI Dynamics</div>
                 <div class="date">February 2026 &ndash; present</div>
             </li>
             <li>
                 <div class="role">Founder Fellow</div>
-                <div class="org">Paul Scherrer Institute (ETH-domain) &mdash; Scientific Computing, Theory and Data</div>
+                <div class="org"><img src="logos/psi.png" alt="PSI logo" class="org-logo"></div>
                 <div class="date">February 2026 &ndash; present</div>
             </li>
             <li>
                 <div class="role">Research Affiliate</div>
-                <div class="org">Massachusetts Institute of Technology &mdash; Department of Mechanical Engineering</div>
+                <div class="org"><img src="logos/mit.png" alt="MIT logo" class="org-logo"></div>
                 <div class="date">July 2025 &ndash; present</div>
             </li>
             <li>
                 <div class="role">Scientist</div>
-                <div class="org">Paul Scherrer Institute (ETH-domain) &mdash; Scientific Computing, Theory and Data</div>
+                <div class="org"><img src="logos/psi.png" alt="PSI logo" class="org-logo"></div>
                 <div class="date">July 2023 &ndash; June 2025</div>
             </li>
             <li>
                 <div class="role">Fellow</div>
-                <div class="org">Massachusetts Institute of Technology &mdash; Department of Mechanical Engineering</div>
+                <div class="org"><img src="logos/mit.png" alt="MIT logo" class="org-logo"></div>
                 <div class="date">December 2021 &ndash; June 2023</div>
             </li>
             <li>
                 <div class="role">Scientific Collaborator</div>
-                <div class="org">EPFL &mdash; Swiss Plasma Center</div>
+                <div class="org"><img src="logos/epfl.png" alt="EPFL logo" class="org-logo"></div>
                 <div class="date">October 2020 &ndash; November 2021</div>
             </li>
         </ul>
@@ -929,17 +985,17 @@
         <ul class="timeline">
             <li>
                 <div class="role">PhD in Applied and Computational Mathematics</div>
-                <div class="org">RWTH Aachen University, Germany</div>
+                <div class="org"><img src="logos/rwth.png" alt="RWTH Aachen logo" class="org-logo"></div>
                 <div class="date">2020</div>
             </li>
             <li>
                 <div class="role">MSc in Simulation Sciences</div>
-                <div class="org">RWTH Aachen University, Germany</div>
+                <div class="org"><img src="logos/rwth.png" alt="RWTH Aachen logo" class="org-logo"></div>
                 <div class="date">2017</div>
             </li>
             <li>
                 <div class="role">BSc in Mechanical Engineering</div>
-                <div class="org">KN Toosi University of Technology, Iran</div>
+                <div class="org"><img src="logos/toosi.png" alt="KN Toosi University of Technology logo" class="org-logo"></div>
                 <div class="date">2013</div>
             </li>
         </ul>
@@ -948,6 +1004,7 @@
     <section id="awards">
         <h2>Awards &amp; Honors</h2>
         <ul>
+            <li>8,600 node-hours from EuroHPC Joint Undertaking (EuroHPC JU) for ORB5X across the Leonardo, LUMI, MareNostrum5, Karolina, and Discoverer supercomputers in 2026.</li>
             <li>10k CHF for Stage 1 of Venture Kick for PAI Dynamics project in 2026.</li>
             <li>100k CHF for Founder Fellowship grant from Paul Scherrer Institute and QBIT Capital in 2026.</li>
             <li>1.2m Euro for a project from EUROfusion and SNSF (consortium of national fusion research institutes) in 2021 (associated).</li>
@@ -959,43 +1016,39 @@
     <section id="publications">
         <h2>Publications</h2>
 
-        <div class="pub-category">Optimal Transport</div>
+        <div class="pub-category">Simulation of Plasma / Fluid</div>
         <ul>
-            <li id="colOT">
-                <span class="pub-number">1.</span> Mohsen Sadr and M. Hossein Gorji. &ldquo;Collision-based dynamics for multi-marginal optimal transport&rdquo; 2024
-                <span class="pub-links"><a href="https://doi.org/10.48550/arXiv.2412.16385">Preprint</a> <a href="https://github.com/mohsensadr/collisional_ot">Code</a></span>
+            <li id="orb5x">
+                <span class="pub-number">1.</span> Mohsen Sadr, Emmanuel Lanti, Alexey Mishchenko, Xin Wang, and Laurent Villard. &ldquo;ORB5X v1.0: a performance-portable global electromagnetic gyrokinetic PIC code in C++/Kokkos built using Agentic AI&rdquo; 2026
+                <span class="pub-links"><a href="https://arxiv.org/abs/2607.17363">Preprint</a> <a href="https://paidynamics.ch/orb5x/">ORB5X site</a></span>
             </li>
-            <li id="OCD">
-                <span class="pub-number">2.</span> Mohsen Sadr, Peyman Mohajerin Esfehani, and M. Hossein Gorji. &ldquo;Optimal transportation by orthogonal coupling dynamics&rdquo; 2024
-                <span class="pub-links"><a href="https://doi.org/10.48550/arXiv.2410.08060">Preprint</a> <a href="https://github.com/mohsensadr/OCD">Code</a></span>
+            <li id="orb5">
+                <span class="pub-number">2.</span> Mohsen Sadr, Alexey Mishchenko, Thomas Hayward-Schneider, Axel Koenies, Alberto Bottino, Alessandro Biancalani, Peter Donnel, Emmanuel Lanti, and Laurent Villard. &ldquo;Linear and nonlinear excitation of TAE modes by external electromagnetic perturbations using ORB5&rdquo; <em>Plasma Physics and Controlled Fusion</em>, 64, 085010, 2022
+                <span class="pub-links"><a href="https://iopscience.iop.org/article/10.1088/1361-6587/ac73eb">IOP Publishing (open access)</a></span>
             </li>
-            <li id="WE">
-                <span class="pub-number">3.</span> Mohsen Sadr, Nicolas G. Hadjiconstantinou, and M. Hossein Gorji. &ldquo;Wasserstein-penalized Entropy closure: A use case for stochastic particle methods&rdquo; <em>Journal of Computational Physics</em>, 2024
-                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2024.113066">Elsevier</a> <a href="https://arxiv.org/abs/2306.04120">Preprint</a> <a href="https://github.com/mohsensadr/WE">Code</a></span>
+            <li>
+                <span class="pub-number">3.</span> P Donnel, J Cazabonne, L Villard, S Brunner, S Coda, J Decker, M Murugappan, and M Sadr. &ldquo;Quasilinear treatment of wave&ndash;particle interactions in the electron cyclotron range and its implementation in a gyrokinetic code&rdquo; <em>Plasma Physics and Controlled Fusion</em>, 63, 064001, 2021
+                <span class="pub-links"><a href="https://iopscience.iop.org/article/10.1088/1361-6587/abf53f">IOP Publishing (open access)</a></span>
             </li>
-        </ul>
-
-        <div class="pub-category">Variance Reduction</div>
-        <ul>
-            <li id="VRPIC">
-                <span class="pub-number">4.</span> Victor Windhab, Andreas Adelmann, Mohsen Sadr. &ldquo;VR-PIC: An entropic variance-reduction method for particle-in-cell solutions of the Vlasov-Poisson equation&rdquo; 2026
-                <span class="pub-links"><a href="https://doi.org/10.48550/arXiv.2602.15041">Preprint</a> <a href="https://github.com/mohsensadr/VRPIC">Code</a></span>
-            </li>
-            <li id="VRDSMC">
-                <span class="pub-number">5.</span> Mohsen Sadr, and Nicolas G. Hadjiconstantinou. &ldquo;A variance-reduced direct Monte Carlo simulation method for solving the Boltzmann equation over a wide range of rarefaction&rdquo; <em>Journal of Computational Physics</em>, 472, 111677, 2023
-                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2022.111677">Elsevier</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4148310">Preprint</a></span>
-            </li>
-            <li id="VRFP">
-                <span class="pub-number">6.</span> Mohsen Sadr, and Nicolas G. Hadjiconstantinou. &ldquo;Variance reduced particle solution of the Fokker-Planck equation with application to rarefied gas and plasma dynamics&rdquo; <em>Journal of Computational Physics</em>, 492, 112402, 2023
-                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2023.112402">Elsevier</a> <a href="https://dx.doi.org/10.2139/ssrn.4353547">Preprint</a></span>
+            <li>
+                <span class="pub-number">4.</span> Sima Farazi, Mohsen Sadr, Seongwon Kang, Martin Schiemann, Nikita Vorobiev, Viktor Scherer, Heinz Pitsch. &ldquo;Resolved simulations of single char particle combustion in a laminar flow field&rdquo; <em>Fuel</em>, 201, 15&ndash;28, 2017
+                <span class="pub-links"><a href="https://doi.org/10.1016/j.fuel.2016.11.011">Elsevier</a></span>
             </li>
         </ul>
 
         <div class="pub-category">Modelling in Kinetic Theory</div>
         <ul>
+            <li>
+                <span class="pub-number">5.</span> Fabian Mies, Mohsen Sadr, and Manuel Torrilhon. &ldquo;An efficient jump-diffusion approximation of the Boltzmann equation&rdquo; <em>Journal of Computational Physics</em>, 490, 112308, 2023
+                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2023.112308">Elsevier</a> <a href="https://arxiv.org/abs/2112.08362">Preprint</a></span>
+            </li>
             <li id="FPmultiphase">
-                <span class="pub-number">7.</span> Mohsen Sadr, Marcel Pfeiffer, and M. Hossein Gorji. &ldquo;Fokker-Planck-Poisson kinetics: multi-phase flow beyond equilibrium&rdquo; <em>Journal of Fluid Mechanics</em>, 920, A46, 2021
+                <span class="pub-number">6.</span> Mohsen Sadr, Marcel Pfeiffer, and M. Hossein Gorji. &ldquo;Fokker-Planck-Poisson kinetics: multi-phase flow beyond equilibrium&rdquo; <em>Journal of Fluid Mechanics</em>, 920, A46, 2021
                 <span class="pub-links"><a href="https://doi.org/10.1017/jfm.2021.461">Cambridge University Press</a> <a href="https://arxiv.org/abs/2308.05580">Preprint</a></span>
+            </li>
+            <li>
+                <span class="pub-number">7.</span> Mohsen Sadr, Qian Wang, and M. Hossein Gorji. &ldquo;Coupling kinetic and continuum using data-driven maximum entropy distribution&rdquo; <em>Journal of Computational Physics</em>, 444, 110542, 2021
+                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2021.110542">Elsevier</a> <a href="https://arxiv.org/abs/2308.05672">Preprint</a></span>
             </li>
             <li id="LongRange">
                 <span class="pub-number">8.</span> Mohsen Sadr, and M. Hossein Gorji. &ldquo;Treatment of long-range interactions arising in the Enskog&ndash;Vlasov description of dense fluids&rdquo; <em>Journal of Computational Physics</em>, 378, 129&ndash;142, 2019
@@ -1007,47 +1060,51 @@
             </li>
         </ul>
 
+        <div class="pub-category">Variance Reduction</div>
+        <ul>
+            <li id="VRPIC">
+                <span class="pub-number">10.</span> Victor Windhab, Andreas Adelmann, Mohsen Sadr. &ldquo;VR-PIC: An entropic variance-reduction method for particle-in-cell solutions of the Vlasov-Poisson equation&rdquo; 2026
+                <span class="pub-links"><a href="https://doi.org/10.48550/arXiv.2602.15041">Preprint</a> <a href="https://github.com/mohsensadr/VRPIC">Code</a></span>
+            </li>
+            <li id="VRDSMC">
+                <span class="pub-number">11.</span> Mohsen Sadr, and Nicolas G. Hadjiconstantinou. &ldquo;A variance-reduced direct Monte Carlo simulation method for solving the Boltzmann equation over a wide range of rarefaction&rdquo; <em>Journal of Computational Physics</em>, 472, 111677, 2023
+                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2022.111677">Elsevier</a> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4148310">Preprint</a></span>
+            </li>
+            <li id="VRFP">
+                <span class="pub-number">12.</span> Mohsen Sadr, and Nicolas G. Hadjiconstantinou. &ldquo;Variance reduced particle solution of the Fokker-Planck equation with application to rarefied gas and plasma dynamics&rdquo; <em>Journal of Computational Physics</em>, 492, 112402, 2023
+                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2023.112402">Elsevier</a> <a href="https://dx.doi.org/10.2139/ssrn.4353547">Preprint</a></span>
+            </li>
+        </ul>
+
         <div class="pub-category">Data-Driven Modelling</div>
         <ul>
             <li>
-                <span class="pub-number">10.</span> Mohsen Sadr, Tony Tohme, and Kamal Youcef-Toumi. &ldquo;Data-driven discovery of PDEs via the adjoint method&rdquo; <em>Transactions on Machine Learning Research</em>, 2025
+                <span class="pub-number">13.</span> Mohsen Sadr, Tony Tohme, and Kamal Youcef-Toumi. &ldquo;Data-driven discovery of PDEs via the adjoint method&rdquo; <em>Transactions on Machine Learning Research</em>, 2025
                 <span class="pub-links"><a href="https://openreview.net/forum?id=Az3mJ4d1eT">OpenReview</a> <a href="https://github.com/mohsensadr/DiscoverPDEAdjoint">Code</a></span>
             </li>
             <li>
-                <span class="pub-number">11.</span> Tony Tohme, Mohsen Sadr, Kamal Youcef-Toumi, and Nicolas G. Hadjiconstantinou. &ldquo;MESSY Estimation: Maximum-Entropy based Stochastic and Symbolic densitY Estimation&rdquo; <em>Transactions on Machine Learning Research</em>, 2023
+                <span class="pub-number">14.</span> Tony Tohme, Mohsen Sadr, Kamal Youcef-Toumi, and Nicolas G. Hadjiconstantinou. &ldquo;MESSY Estimation: Maximum-Entropy based Stochastic and Symbolic densitY Estimation&rdquo; <em>Transactions on Machine Learning Research</em>, 2023
                 <span class="pub-links"><a href="https://openreview.net/forum?id=Y2ru0LuQeS">OpenReview</a> <a href="https://github.com/mohsensadr/MESSY">Code</a></span>
             </li>
             <li>
-                <span class="pub-number">12.</span> Mohsen Sadr, Manuel Torrilhon, and M. Hossein Gorji. &ldquo;Gaussian Process Regression for Maximum Entropy Distribution&rdquo; <em>Journal of Computational Physics</em>, 418, 109644, 2020
+                <span class="pub-number">15.</span> Mohsen Sadr, Manuel Torrilhon, and M. Hossein Gorji. &ldquo;Gaussian Process Regression for Maximum Entropy Distribution&rdquo; <em>Journal of Computational Physics</em>, 418, 109644, 2020
                 <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2020.109644">Elsevier</a> <a href="https://arxiv.org/abs/2308.06149">Preprint</a></span>
             </li>
         </ul>
 
-        <div class="pub-category">Approximating Collision Operator</div>
+        <div class="pub-category">Optimal Transport</div>
         <ul>
-            <li>
-                <span class="pub-number">13.</span> Fabian Mies, Mohsen Sadr, and Manuel Torrilhon. &ldquo;An efficient jump-diffusion approximation of the Boltzmann equation&rdquo; <em>Journal of Computational Physics</em>, 490, 112308, 2023
-                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2023.112308">Elsevier</a> <a href="https://arxiv.org/abs/2112.08362">Preprint</a></span>
+            <li id="colOT">
+                <span class="pub-number">16.</span> Mohsen Sadr and M. Hossein Gorji. &ldquo;Collision-based dynamics for multi-marginal optimal transport&rdquo; 2024
+                <span class="pub-links"><a href="https://doi.org/10.48550/arXiv.2412.16385">Preprint</a> <a href="https://github.com/mohsensadr/collisional_ot">Code</a></span>
             </li>
-            <li>
-                <span class="pub-number">14.</span> Mohsen Sadr, Qian Wang, and M. Hossein Gorji. &ldquo;Coupling kinetic and continuum using data-driven maximum entropy distribution&rdquo; <em>Journal of Computational Physics</em>, 444, 110542, 2021
-                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2021.110542">Elsevier</a> <a href="https://arxiv.org/abs/2308.05672">Preprint</a></span>
+            <li id="OCD">
+                <span class="pub-number">17.</span> Mohsen Sadr, Peyman Mohajerin Esfehani, and M. Hossein Gorji. &ldquo;Optimal transportation by orthogonal coupling dynamics&rdquo; 2024
+                <span class="pub-links"><a href="https://doi.org/10.48550/arXiv.2410.08060">Preprint</a> <a href="https://github.com/mohsensadr/OCD">Code</a></span>
             </li>
-        </ul>
-
-        <div class="pub-category">Simulation of Plasma / Fluid</div>
-        <ul>
-            <li id="orb5">
-                <span class="pub-number">15.</span> Mohsen Sadr, Alexey Mishchenko, Thomas Hayward-Schneider, Axel Koenies, Alberto Bottino, Alessandro Biancalani, Peter Donnel, Emmanuel Lanti, and Laurent Villard. &ldquo;Linear and nonlinear excitation of TAE modes by external electromagnetic perturbations using ORB5&rdquo; <em>Plasma Physics and Controlled Fusion</em>, 64, 085010, 2022
-                <span class="pub-links"><a href="https://iopscience.iop.org/article/10.1088/1361-6587/ac73eb">IOP Publishing (open access)</a></span>
-            </li>
-            <li>
-                <span class="pub-number">16.</span> P Donnel, J Cazabonne, L Villard, S Brunner, S Coda, J Decker, M Murugappan, and M Sadr. &ldquo;Quasilinear treatment of wave&ndash;particle interactions in the electron cyclotron range and its implementation in a gyrokinetic code&rdquo; <em>Plasma Physics and Controlled Fusion</em>, 63, 064001, 2021
-                <span class="pub-links"><a href="https://iopscience.iop.org/article/10.1088/1361-6587/abf53f">IOP Publishing (open access)</a></span>
-            </li>
-            <li>
-                <span class="pub-number">17.</span> Sima Farazi, Mohsen Sadr, Seongwon Kang, Martin Schiemann, Nikita Vorobiev, Viktor Scherer, Heinz Pitsch. &ldquo;Resolved simulations of single char particle combustion in a laminar flow field&rdquo; <em>Fuel</em>, 201, 15&ndash;28, 2017
-                <span class="pub-links"><a href="https://doi.org/10.1016/j.fuel.2016.11.011">Elsevier</a></span>
+            <li id="WE">
+                <span class="pub-number">18.</span> Mohsen Sadr, Nicolas G. Hadjiconstantinou, and M. Hossein Gorji. &ldquo;Wasserstein-penalized Entropy closure: A use case for stochastic particle methods&rdquo; <em>Journal of Computational Physics</em>, 2024
+                <span class="pub-links"><a href="https://doi.org/10.1016/j.jcp.2024.113066">Elsevier</a> <a href="https://arxiv.org/abs/2306.04120">Preprint</a> <a href="https://github.com/mohsensadr/WE">Code</a></span>
             </li>
         </ul>
     </section>
@@ -1102,43 +1159,48 @@
         <h3>Invited Talks</h3>
         <ul class="timeline">
             <li>
+                <div class="role">TSVV10 Meeting</div>
+                <div class="org"><img src="logos/eurofusion.png" alt="EUROfusion logo" class="org-logo"></div>
+                <div class="date">July 2026</div>
+            </li>
+            <li>
                 <div class="role">Swiss Plasma Center</div>
-                <div class="org">EPFL</div>
+                <div class="org"><img src="logos/epfl.png" alt="EPFL logo" class="org-logo"></div>
                 <div class="date">April 2025</div>
             </li>
             <li>
                 <div class="role">CSD Scientific Retreat</div>
-                <div class="org">Paul Scherrer Institute</div>
+                <div class="org"><img src="logos/psi.png" alt="PSI logo" class="org-logo"></div>
                 <div class="date">March 2024</div>
             </li>
             <li>
                 <div class="role">Machine Learning Seminar Series</div>
-                <div class="org">Paul Scherrer Institute</div>
+                <div class="org"><img src="logos/psi.png" alt="PSI logo" class="org-logo"></div>
                 <div class="date">April 2024</div>
             </li>
             <li>
                 <div class="role">Symposium of Center for Computational Science &amp; Technology</div>
-                <div class="org">MIT</div>
+                <div class="org"><img src="logos/mit.png" alt="MIT logo" class="org-logo"></div>
                 <div class="date">March 2023</div>
             </li>
             <li>
                 <div class="role">Swiss Plasma Center</div>
-                <div class="org">EPFL</div>
+                <div class="org"><img src="logos/epfl.png" alt="EPFL logo" class="org-logo"></div>
                 <div class="date">April 2020</div>
             </li>
             <li>
                 <div class="role">Mathematics Institute of Computational Science and Engineering (MATHICSE)</div>
-                <div class="org">EPFL</div>
+                <div class="org"><img src="logos/epfl.png" alt="EPFL logo" class="org-logo"></div>
                 <div class="date">July 2019</div>
             </li>
             <li>
                 <div class="role">Institute of Fluid Dynamics</div>
-                <div class="org">ETH Zurich</div>
+                <div class="org"><img src="logos/eth.png" alt="ETH Zurich logo" class="org-logo"></div>
                 <div class="date">May 2018</div>
             </li>
             <li>
                 <div class="role">Institute of Fluid Dynamics</div>
-                <div class="org">ETH Zurich</div>
+                <div class="org"><img src="logos/eth.png" alt="ETH Zurich logo" class="org-logo"></div>
                 <div class="date">August 2017</div>
             </li>
         </ul>
@@ -1149,22 +1211,22 @@
         <ul class="timeline">
             <li>
                 <div class="role">Introduction to Computational Physics</div>
-                <div class="org">ETH Zurich &mdash; Monte Carlo methods <span class="pub-links"><a href="teaching_slides/ICP.pdf" target="_blank">Slides</a></span></div>
+                <div class="org"><img src="logos/eth.png" alt="ETH Zurich logo" class="org-logo"> <span class="pub-links"><a href="teaching_slides/ICP.pdf" target="_blank">Slides</a></span></div>
                 <div class="date">2023 and 2024</div>
             </li>
             <li>
                 <div class="role">Computational Statistical Physics</div>
-                <div class="org">ETH Zurich &mdash; Rarefied gas and plasma dynamics <span class="pub-links"><a href="teaching_slides/CSP.pdf" target="_blank">Slides</a></span></div>
+                <div class="org"><img src="logos/eth.png" alt="ETH Zurich logo" class="org-logo"> <span class="pub-links"><a href="teaching_slides/CSP.pdf" target="_blank">Slides</a></span></div>
                 <div class="date">2024</div>
             </li>
             <li>
                 <div class="role">Computational Physics 1 and 2</div>
-                <div class="org">EPFL &mdash; Advection-diffusion equation, nonlinear dynamics, chaotic systems</div>
+                <div class="org"><img src="logos/epfl.png" alt="EPFL logo" class="org-logo"></div>
                 <div class="date">2020 and 2021</div>
             </li>
             <li>
                 <div class="role">Mathematical Foundations 1&ndash;5</div>
-                <div class="org">RWTH Aachen &mdash; Numerical methods for PDEs, iterative solvers, Fourier transformation, linear algebra</div>
+                <div class="org"><img src="logos/rwth.png" alt="RWTH Aachen logo" class="org-logo"></div>
                 <div class="date">2017 to 2019</div>
             </li>
         </ul>
@@ -1257,6 +1319,22 @@
     <script>
     window.addEventListener('load', function() {
       if (window.location.hash) window.location.hash = '';
+    });
+    </script>
+
+    <script>
+    var videoVisibilityObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.play();
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.video-container video').forEach(function(video) {
+      videoVisibilityObserver.observe(video);
     });
     </script>
 
