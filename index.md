@@ -155,31 +155,57 @@ section{scroll-margin-top:calc(var(--nav-h) + 1rem)}
 .about-grid p{ font-size:1.05rem; color:var(--ink-soft); }
 .about-grid p + p{ margin-top:1rem; }
 
-/* ---------- news ---------- */
-.news-list{ list-style:none; display:flex; flex-direction:column; }
-.news-row{
-  display:grid; grid-template-columns:6.5rem 1fr; gap:1.5rem; padding:1.5rem 0;
-  border-top:1px solid var(--line);
-}
-.news-list li:first-child .news-row{ border-top:none; padding-top:0; }
-.news-when{ font-family:var(--mono); font-size:.78rem; color:var(--ink-faint); padding-top:.2rem; }
-.news-when .y{ display:block; color:var(--ink-faint); }
-.news-title{ font-size:1.08rem; font-weight:600; margin-bottom:.4rem; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;}
-.news-title img{ height:18px; width:auto; }
-.news-title img.logo-boost{ height:27px; }
-.news-title a{ text-decoration:none; color:var(--ink); }
-.news-title a:hover{ color:var(--accent-ink); }
-.news-row p{ color:var(--ink-soft); max-width:42rem; }
-
 /* ---------- work / projects ---------- */
 .work-row{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,3.5rem); align-items:center; padding:clamp(2.5rem,5vw,3.5rem) 0; border-top:1px solid var(--line); }
-.work-list > .work-row:first-child{ border-top:none; padding-top:0; }
 .work-row.rev .work-media{ order:2; }
 .work-row.rev .work-copy{ order:1; }
 .work-copy h3{ font-size:1.6rem; margin-bottom:.75rem; }
 .work-copy p{ color:var(--ink-soft); }
 .work-media{ border-radius:4px; overflow:hidden; border:1px solid var(--line); background:var(--surface-2); }
 .work-media video{ width:100%; display:block; }
+
+/* ---------- featured work (PhysicsCode demo) ---------- */
+.work-feature{ padding-bottom:clamp(2.5rem,5vw,3.5rem); }
+.feature-head{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(1.5rem,5vw,3.5rem); align-items:end; margin-bottom:clamp(1.5rem,3vw,2.25rem); }
+.feature-head h3{ font-size:clamp(1.9rem,3.4vw,2.6rem); line-height:1.08; margin:.5rem 0 0; }
+.feature-head p{ color:var(--ink-soft); }
+.demo{ --glow-a:color-mix(in srgb, var(--accent) 20%, transparent); --glow-b:color-mix(in srgb, var(--accent-2) 16%, transparent); --grid:color-mix(in srgb, var(--ink) 7%, transparent); }
+.stage{
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(.75rem,3vw,3rem); border:1px solid var(--line); border-radius:8px;
+  background:
+    radial-gradient(60% 70% at 15% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(55% 65% at 90% 100%, var(--glow-b), transparent 70%),
+    var(--surface-2);
+}
+.stage::before{
+  content:''; position:absolute; inset:0; z-index:-1;
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:32px 32px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 80%);
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 80%);
+}
+/* as wide as the stage allows, but never taller than the viewport below the nav */
+.screen-fit{ width:min(100%, calc((100svh - var(--nav-h) - 5rem) * 1624 / 1150)); margin:0 auto; }
+/* the recording has black margins around the terminal window; crop them away */
+.screen{
+  position:relative; overflow:hidden; aspect-ratio:1624/1150; border-radius:6px; background:#fff;
+  box-shadow:0 0 0 1px rgba(25,28,42,.1), 0 2px 6px rgba(25,28,42,.08), 0 24px 48px -12px rgba(25,28,42,.3), 0 60px 120px -30px rgba(27,114,173,.35);
+}
+.screen video{ position:absolute; left:-5.4187%; top:-5.2174%; width:110.837%; height:auto; max-width:none; }
+.screen-ui{ position:absolute; right:.8rem; bottom:.9rem; display:flex; align-items:center; gap:.5rem; opacity:0; transform:translateY(4px); transition:opacity .2s, transform .2s; }
+.screen:hover .screen-ui, .screen:focus-within .screen-ui, .screen.paused .screen-ui{ opacity:1; transform:none; }
+.screen-ui button, .screen-ui span{
+  font-family:var(--mono); font-size:.72rem; min-height:2rem; padding:0 .8rem; border:0; border-radius:999px;
+  background:rgba(12,14,22,.74); color:#fff; display:inline-flex; align-items:center;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.screen-ui button{ cursor:pointer; }
+.screen-ui button:hover{ background:rgba(12,14,22,.9); }
+.screen-ui button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.screen-progress{ position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(25,28,42,.08); }
+.screen-progress i{ display:block; height:100%; width:0; background:#1B72AD; transition:width .25s linear; }
+.demo figcaption{ margin-top:1rem; text-align:center; font-family:var(--mono); font-size:.74rem; color:var(--ink-faint); }
 
 /* ---------- dual column (career / talks) ---------- */
 .dual{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4rem); }
@@ -240,9 +266,9 @@ footer a:hover{ color:var(--accent-ink); }
   .hero-figure{ max-width:16rem; margin:0 auto; }
   .about-grid{ grid-template-columns:1fr; }
   .work-row, .work-row.rev{ grid-template-columns:1fr; }
+  .feature-head{ grid-template-columns:1fr; align-items:start; }
   .work-row.rev .work-media, .work-row.rev .work-copy{ order:initial; }
   .dual{ grid-template-columns:1fr; gap:2.5rem; }
-  .news-row{ grid-template-columns:1fr; gap:.4rem; }
   .grants li{ flex-direction:column; gap:.2rem; }
 }
 @media (prefers-reduced-motion: reduce){
@@ -257,7 +283,6 @@ footer a:hover{ color:var(--accent-ink); }
     <a class="nav-mark" href="#top">Mohsen Sadr<em>.</em></a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#news">News</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#career">Career</a></li>
       <li><a href="#publications">Publications</a></li>
@@ -308,7 +333,7 @@ footer a:hover{ color:var(--accent-ink); }
     </div>
   </div>
 
-  <section id="about" class="block block-tint">
+  <section id="about" class="block">
     <div class="container">
       <div class="about-grid">
         <p class="eyebrow">About</p>
@@ -320,59 +345,38 @@ footer a:hover{ color:var(--accent-ink); }
     </div>
   </section>
 
-  <section id="news" class="block">
-    <div class="container measure">
-      <div class="section-head"><h2>News</h2><span class="idx tnum">2025 &ndash; 2026</span></div>
-      <ul class="news-list">
-        <li><div class="news-row">
-          <div class="news-when tnum">Jul<span class="y">2026</span></div>
-          <div>
-            <p class="news-title"><img class="logo-boost" src="logos/paidynamics.png" alt=""><a href="https://www.venturekick.ch/index.cfm?page=135400&profil_id=72733" target="_blank" rel="noreferrer">PAI Dynamics wins Venture Kick Stage 1</a></p>
-            <p>Awarded CHF 10,000 in Stage 1 of Venture Kick, Switzerland's leading start-up support programme, to help advance our physics-based agentic AI platform for fusion energy and space design.</p>
-          </div>
-        </div></li>
-        <li><div class="news-row">
-          <div class="news-when tnum">Jul<span class="y">2026</span></div>
-          <div>
-            <p class="news-title">New preprint: ORB5X, built with Agentic AI</p>
-            <p>&ldquo;ORB5X v1.0: a performance-portable global electromagnetic gyrokinetic PIC code in C++/Kokkos built using Agentic AI&rdquo; is now on <a class="link" href="https://arxiv.org/abs/2607.17363" target="_blank" rel="noreferrer">arXiv</a>. A modern C++17/Kokkos rewrite of ORB5, developed at PAI Dynamics with PhysicsCode and delivered to the Swiss Plasma Center and Max Planck Institute.</p>
-          </div>
-        </div></li>
-        <li><div class="news-row">
-          <div class="news-when tnum">Jun<span class="y">2026</span></div>
-          <div>
-            <p class="news-title">EuroHPC compute grant</p>
-            <p>ORB5X received its first <a class="link" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noreferrer">EuroHPC Joint Undertaking</a> allocation: 8,600 node-hours across five European systems &mdash; Leonardo BOOSTER, LUMI-G, MareNostrum5 ACC, Karolina GPU, and Discoverer.</p>
-          </div>
-        </div></li>
-        <li><div class="news-row">
-          <div class="news-when tnum">Feb<span class="y">2026</span></div>
-          <div>
-            <p class="news-title"><img class="logo-boost" src="logos/psi.png" alt=""><a href="https://www.psi.ch/en/news/media-releases/psi-founder-fellowship-for-ai-platform-and-solid-state-batteries" target="_blank" rel="noreferrer">PSI Founder Fellowship for Physics-based AI Platform</a></p>
-            <p>Awarded a PSI Founder Fellowship (up to CHF 150,000) to develop an AI-based platform that accelerates and reduces the cost of physical simulations for fusion energy and space technologies.</p>
-          </div>
-        </div></li>
-      </ul>
-    </div>
-  </section>
-
   <section id="work" class="block block-tint">
     <div class="container">
       <div class="section-head"><h2>Selected work</h2><span class="idx">03 shipped</span></div>
 
       <div class="work-list">
-        <div class="work-row">
-          <div class="work-copy">
-            <h3>PhysicsCode</h3>
-            <p>A physics-aware agentic coding assistant for simulation and engineering software. It pairs frontier LLMs with domain knowledge of numerical methods, solver architectures, and HPC codebases &mdash; so scientists and engineers can iterate on simulation code through natural-language prompts.</p>
-            <div class="chip-row">
-              <a class="chip" href="https://www.physicscode.ai" target="_blank" rel="noreferrer">Try PhysicsCode</a>
-              <a class="chip" href="https://github.com/PAIdynamics/code" target="_blank" rel="noreferrer">GitHub</a>
+        <div class="work-feature">
+          <div class="feature-head">
+            <div>
+              <p class="kicker">Flagship</p>
+              <h3>PhysicsCode</h3>
+              <div class="chip-row">
+                <a class="chip" href="https://www.physicscode.ai" target="_blank" rel="noreferrer">Try PhysicsCode</a>
+                <a class="chip" href="https://github.com/PAIdynamics/code" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
             </div>
+            <p>A physics-aware agentic coding assistant for simulation and engineering software. It pairs frontier LLMs with domain knowledge of numerical methods, solver architectures, and HPC codebases &mdash; so scientists and engineers can iterate on simulation code through natural-language prompts.</p>
           </div>
-          <div class="work-media">
-            <video src="https://www.paidynamics.ch/video/recorded-physicscode-fast-ippl-example.mp4" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback></video>
-          </div>
+          <figure class="demo">
+            <div class="stage">
+              <div class="screen-fit">
+                <div class="screen" id="pcScreen">
+                  <video src="https://www.physicscode.ai/media/physicscode-cli.mp4" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="PhysicsCode answering a question about charge deposition in the IPPL codebase"></video>
+                  <div class="screen-ui">
+                    <span aria-hidden="true">1.45&times;</span>
+                    <button type="button" id="pcToggle" aria-label="Play demo">Play</button>
+                  </div>
+                  <div class="screen-progress" aria-hidden="true"><i id="pcProgress"></i></div>
+                </div>
+              </div>
+            </div>
+            <figcaption>A real session: PhysicsCode explains charge deposition in the IPPL particle-in-cell code.</figcaption>
+          </figure>
         </div>
 
         <div class="work-row rev">
@@ -446,53 +450,62 @@ footer a:hover{ color:var(--accent-ink); }
 
   <section id="publications" class="block block-tint">
     <div class="container measure">
-      <div class="section-head"><h2>Publications</h2><span class="idx tnum">18 papers</span></div>
+      <div class="section-head"><h2>Publications</h2><span class="idx tnum">21 papers</span></div>
+
+      <div class="pub-cat">
+        <span class="eyebrow">AI for scientific software</span>
+        <ul>
+          <li><div class="pub-row"><span class="pub-num tnum">01</span><div><p class="pub-title">Nobile, Adelmann, Sadr &mdash; &ldquo;Retrieval-augmented generation for scientific code understanding&rdquo;</p><p class="pub-meta">arXiv:2609.12190 &middot; 2026</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2609.12190" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
+        </ul>
+      </div>
 
       <div class="pub-cat">
         <span class="eyebrow">Simulation of plasma / fluid</span>
         <ul>
-          <li><div class="pub-row"><span class="pub-num tnum">01</span><div><p class="pub-title">Sadr, Lanti, Mishchenko, Wang, Villard &mdash; &ldquo;ORB5X v1.0: a performance-portable global electromagnetic gyrokinetic PIC code in C++/Kokkos built using Agentic AI&rdquo;</p><p class="pub-meta">2026</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2607.17363" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://paidynamics.ch/orb5x/" target="_blank" rel="noreferrer">ORB5X site</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">02</span><div><p class="pub-title">Sadr, Mishchenko, Hayward-Schneider, Koenies, Bottino, Biancalani, Donnel, Lanti, Villard &mdash; &ldquo;Linear and nonlinear excitation of TAE modes by external electromagnetic perturbations using ORB5&rdquo;</p><p class="pub-meta">Plasma Physics and Controlled Fusion, 64, 085010 &middot; 2022</p><div class="pub-links"><a class="chip" href="https://iopscience.iop.org/article/10.1088/1361-6587/ac73eb" target="_blank" rel="noreferrer">Open access</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">03</span><div><p class="pub-title">Donnel, Cazabonne, Villard, Brunner, Coda, Decker, Murugappan, Sadr &mdash; &ldquo;Quasilinear treatment of wave&ndash;particle interactions in the electron cyclotron range and its implementation in a gyrokinetic code&rdquo;</p><p class="pub-meta">Plasma Physics and Controlled Fusion, 63, 064001 &middot; 2021</p><div class="pub-links"><a class="chip" href="https://iopscience.iop.org/article/10.1088/1361-6587/abf53f" target="_blank" rel="noreferrer">Open access</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">04</span><div><p class="pub-title">Farazi, Sadr, Kang, Schiemann, Vorobiev, Scherer, Pitsch &mdash; &ldquo;Resolved simulations of single char particle combustion in a laminar flow field&rdquo;</p><p class="pub-meta">Fuel, 201, 15&ndash;28 &middot; 2017</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.fuel.2016.11.011" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">02</span><div><p class="pub-title">Sadr, Lanti, Mishchenko, Wang, Villard &mdash; &ldquo;ORB5X: a performance-portable global electromagnetic gyrokinetic PIC code in C++/Kokkos built using Agentic AI&rdquo;</p><p class="pub-meta">arXiv:2607.17363 &middot; 2026</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2607.17363" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://paidynamics.ch/orb5x/" target="_blank" rel="noreferrer">ORB5X site</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">03</span><div><p class="pub-title">Zampetakis, Ammann, Bi, Biddiscombe, Calvo, Jolly, Klapproth, Liemen, Muralikrishnan, Rogers, Sadr, Thompson, Adelmann &mdash; &ldquo;OPALX: a performance-portable framework for particle accelerator simulations&rdquo;</p><p class="pub-meta">arXiv:2611.00124 &middot; 2026</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2611.00124" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">04</span><div><p class="pub-title">Sadr, Mishchenko, Hayward-Schneider, Koenies, Bottino, Biancalani, Donnel, Lanti, Villard &mdash; &ldquo;Linear and nonlinear excitation of TAE modes by external electromagnetic perturbations using ORB5&rdquo;</p><p class="pub-meta">Plasma Physics and Controlled Fusion, 64, 085010 &middot; 2022</p><div class="pub-links"><a class="chip" href="https://iopscience.iop.org/article/10.1088/1361-6587/ac73eb" target="_blank" rel="noreferrer">Open access</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">05</span><div><p class="pub-title">Donnel, Cazabonne, Villard, Brunner, Coda, Decker, Murugappan, Sadr &mdash; &ldquo;Quasilinear treatment of wave&ndash;particle interactions in the electron cyclotron range and its implementation in a gyrokinetic code&rdquo;</p><p class="pub-meta">Plasma Physics and Controlled Fusion, 63, 064001 &middot; 2021</p><div class="pub-links"><a class="chip" href="https://iopscience.iop.org/article/10.1088/1361-6587/abf53f" target="_blank" rel="noreferrer">Open access</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">06</span><div><p class="pub-title">Farazi, Sadr, Kang, Schiemann, Vorobiev, Scherer, Pitsch &mdash; &ldquo;Resolved simulations of single char particle combustion in a laminar flow field&rdquo;</p><p class="pub-meta">Fuel, 201, 15&ndash;28 &middot; 2017</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.fuel.2016.11.011" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
         </ul>
       </div>
 
       <div class="pub-cat">
         <span class="eyebrow">Modelling in kinetic theory</span>
         <ul>
-          <li><div class="pub-row"><span class="pub-num tnum">05</span><div><p class="pub-title">Mies, Sadr, Torrilhon &mdash; &ldquo;An efficient jump-diffusion approximation of the Boltzmann equation&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 490, 112308 &middot; 2023</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2023.112308" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2112.08362" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">06</span><div><p class="pub-title">Sadr, Pfeiffer, Gorji &mdash; &ldquo;Fokker&ndash;Planck&ndash;Poisson kinetics: multi-phase flow beyond equilibrium&rdquo;</p><p class="pub-meta">Journal of Fluid Mechanics, 920, A46 &middot; 2021</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1017/jfm.2021.461" target="_blank" rel="noreferrer">CUP</a><a class="chip" href="https://arxiv.org/abs/2308.05580" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">07</span><div><p class="pub-title">Sadr, Wang, Gorji &mdash; &ldquo;Coupling kinetic and continuum using data-driven maximum entropy distribution&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 444, 110542 &middot; 2021</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2021.110542" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2308.05672" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">08</span><div><p class="pub-title">Sadr, Gorji &mdash; &ldquo;Treatment of long-range interactions arising in the Enskog&ndash;Vlasov description of dense fluids&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 378, 129&ndash;142 &middot; 2019</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2018.11.005" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2308.05845" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/Monte-Carlo-Particle-Method" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">09</span><div><p class="pub-title">Sadr, Gorji &mdash; &ldquo;A continuous stochastic model for non-equilibrium dense gases&rdquo;</p><p class="pub-meta">Physics of Fluids, 29, 122007 &middot; 2017</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1063/1.5004409" target="_blank" rel="noreferrer">AIP</a><a class="chip" href="https://arxiv.org/abs/2308.05117" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/Monte-Carlo-Particle-Method" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">07</span><div><p class="pub-title">Mies, Sadr, Torrilhon &mdash; &ldquo;An efficient jump-diffusion approximation of the Boltzmann equation&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 490, 112308 &middot; 2023</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2023.112308" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2112.08362" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">08</span><div><p class="pub-title">Sadr, Pfeiffer, Gorji &mdash; &ldquo;Fokker&ndash;Planck&ndash;Poisson kinetics: multi-phase flow beyond equilibrium&rdquo;</p><p class="pub-meta">Journal of Fluid Mechanics, 920, A46 &middot; 2021</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1017/jfm.2021.461" target="_blank" rel="noreferrer">CUP</a><a class="chip" href="https://arxiv.org/abs/2308.05580" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">09</span><div><p class="pub-title">Sadr, Wang, Gorji &mdash; &ldquo;Coupling kinetic and continuum using data-driven maximum entropy distribution&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 444, 110542 &middot; 2021</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2021.110542" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2308.05672" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">10</span><div><p class="pub-title">Sadr, Gorji &mdash; &ldquo;Treatment of long-range interactions arising in the Enskog&ndash;Vlasov description of dense fluids&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 378, 129&ndash;142 &middot; 2019</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2018.11.005" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2308.05845" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/Monte-Carlo-Particle-Method" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">11</span><div><p class="pub-title">Sadr, Gorji &mdash; &ldquo;A continuous stochastic model for non-equilibrium dense gases&rdquo;</p><p class="pub-meta">Physics of Fluids, 29, 122007 &middot; 2017</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1063/1.5004409" target="_blank" rel="noreferrer">AIP</a><a class="chip" href="https://arxiv.org/abs/2308.05117" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/Monte-Carlo-Particle-Method" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
         </ul>
       </div>
 
       <div class="pub-cat">
         <span class="eyebrow">Variance reduction</span>
         <ul>
-          <li><div class="pub-row"><span class="pub-num tnum">10</span><div><p class="pub-title">Windhab, Adelmann, Sadr &mdash; &ldquo;VR-PIC: an entropic variance-reduction method for particle-in-cell solutions of the Vlasov&ndash;Poisson equation&rdquo;</p><p class="pub-meta">2026</p><div class="pub-links"><a class="chip" href="https://doi.org/10.48550/arXiv.2602.15041" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/VRPIC" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">11</span><div><p class="pub-title">Sadr, Hadjiconstantinou &mdash; &ldquo;A variance-reduced direct Monte Carlo simulation method for solving the Boltzmann equation over a wide range of rarefaction&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 472, 111677 &middot; 2023</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2022.111677" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">12</span><div><p class="pub-title">Sadr, Hadjiconstantinou &mdash; &ldquo;Variance reduced particle solution of the Fokker&ndash;Planck equation with application to rarefied gas and plasma dynamics&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 492, 112402 &middot; 2023</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2023.112402" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">12</span><div><p class="pub-title">Windhab, Adelmann, Sadr &mdash; &ldquo;VR-PIC: an entropic variance-reduction method for particle-in-cell solutions of the Vlasov&ndash;Poisson equation&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 571, 115637 &middot; 2027</p><div class="pub-links"><a class="chip" href="https://doi.org/10.48550/arXiv.2602.15041" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/VRPIC" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">13</span><div><p class="pub-title">Sadr, Hadjiconstantinou &mdash; &ldquo;A variance-reduced direct Monte Carlo simulation method for solving the Boltzmann equation over a wide range of rarefaction&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 472, 111677 &middot; 2023</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2022.111677" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">14</span><div><p class="pub-title">Sadr, Hadjiconstantinou &mdash; &ldquo;Variance reduced particle solution of the Fokker&ndash;Planck equation with application to rarefied gas and plasma dynamics&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 492, 112402 &middot; 2023</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2023.112402" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
         </ul>
       </div>
 
       <div class="pub-cat">
         <span class="eyebrow">Data-driven modelling</span>
         <ul>
-          <li><div class="pub-row"><span class="pub-num tnum">13</span><div><p class="pub-title">Sadr, Tohme, Youcef-Toumi &mdash; &ldquo;Data-driven discovery of PDEs via the adjoint method&rdquo;</p><p class="pub-meta">Transactions on Machine Learning Research &middot; 2025</p><div class="pub-links"><a class="chip" href="https://openreview.net/forum?id=Az3mJ4d1eT" target="_blank" rel="noreferrer">OpenReview</a><a class="chip" href="https://github.com/mohsensadr/DiscoverPDEAdjoint" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">14</span><div><p class="pub-title">Tohme, Sadr, Youcef-Toumi, Hadjiconstantinou &mdash; &ldquo;MESSY estimation: maximum-entropy based stochastic and symbolic density estimation&rdquo;</p><p class="pub-meta">Transactions on Machine Learning Research &middot; 2023</p><div class="pub-links"><a class="chip" href="https://openreview.net/forum?id=Y2ru0LuQeS" target="_blank" rel="noreferrer">OpenReview</a><a class="chip" href="https://github.com/mohsensadr/MESSY" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">15</span><div><p class="pub-title">Sadr, Torrilhon, Gorji &mdash; &ldquo;Gaussian process regression for maximum entropy distribution&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 418, 109644 &middot; 2020</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2020.109644" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">15</span><div><p class="pub-title">Sadr, Tohme, Youcef-Toumi &mdash; &ldquo;Data-driven discovery of PDEs via the adjoint method&rdquo;</p><p class="pub-meta">Transactions on Machine Learning Research &middot; 2025</p><div class="pub-links"><a class="chip" href="https://openreview.net/forum?id=Az3mJ4d1eT" target="_blank" rel="noreferrer">OpenReview</a><a class="chip" href="https://github.com/mohsensadr/DiscoverPDEAdjoint" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">16</span><div><p class="pub-title">Tohme, Sadr, Youcef-Toumi, Hadjiconstantinou &mdash; &ldquo;MESSY estimation: maximum-entropy based stochastic and symbolic density estimation&rdquo;</p><p class="pub-meta">Transactions on Machine Learning Research &middot; 2024</p><div class="pub-links"><a class="chip" href="https://openreview.net/forum?id=Y2ru0LuQeS" target="_blank" rel="noreferrer">OpenReview</a><a class="chip" href="https://github.com/mohsensadr/MESSY" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">17</span><div><p class="pub-title">Tohme, Khojasteh, Sadr, Meyer, Youcef-Toumi &mdash; &ldquo;ISR: invertible symbolic regression&rdquo;</p><p class="pub-meta">arXiv:2405.06848 &middot; 2024</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2405.06848" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">18</span><div><p class="pub-title">Sadr, Torrilhon, Gorji &mdash; &ldquo;Gaussian process regression for maximum entropy distribution&rdquo;</p><p class="pub-meta">Journal of Computational Physics, 418, 109644 &middot; 2020</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2020.109644" target="_blank" rel="noreferrer">Elsevier</a></div></div></div></li>
         </ul>
       </div>
 
       <div class="pub-cat">
         <span class="eyebrow">Optimal transport</span>
         <ul>
-          <li><div class="pub-row"><span class="pub-num tnum">16</span><div><p class="pub-title">Sadr, Gorji &mdash; &ldquo;Collision-based dynamics for multi-marginal optimal transport&rdquo;</p><p class="pub-meta">2024</p><div class="pub-links"><a class="chip" href="https://doi.org/10.48550/arXiv.2412.16385" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/collisional_ot" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">17</span><div><p class="pub-title">Sadr, Mohajerin Esfehani, Gorji &mdash; &ldquo;Optimal transportation by orthogonal coupling dynamics&rdquo;</p><p class="pub-meta">2024</p><div class="pub-links"><a class="chip" href="https://doi.org/10.48550/arXiv.2410.08060" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/OCD" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
-          <li><div class="pub-row"><span class="pub-num tnum">18</span><div><p class="pub-title">Sadr, Hadjiconstantinou, Gorji &mdash; &ldquo;Wasserstein-penalized entropy closure: a use case for stochastic particle methods&rdquo;</p><p class="pub-meta">Journal of Computational Physics &middot; 2024</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2024.113066" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2306.04120" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">19</span><div><p class="pub-title">Sadr, Mohajerin Esfahani, Gorji &mdash; &ldquo;Optimal transportation by orthogonal coupling dynamics&rdquo;</p><p class="pub-meta">SIAM Journal on Scientific Computing, 48 (5) &middot; 2026</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2410.08060" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/OCD" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">20</span><div><p class="pub-title">Sadr, Gorji &mdash; &ldquo;Collision-based dynamics for multi-marginal optimal transport&rdquo;</p><p class="pub-meta">arXiv:2412.16385 &middot; 2025</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2412.16385" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/collisional_ot" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
+          <li><div class="pub-row"><span class="pub-num tnum">21</span><div><p class="pub-title">Sadr, Hadjiconstantinou, Gorji &mdash; &ldquo;Wasserstein-penalized entropy closure: a use case for stochastic particle methods&rdquo;</p><p class="pub-meta">Journal of Computational Physics &middot; 2024</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2024.113066" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2306.04120" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
         </ul>
       </div>
     </div>
@@ -527,6 +540,7 @@ footer a:hover{ color:var(--accent-ink); }
         <div>
           <h3>Teaching</h3>
           <ul class="record">
+            <li><img class="r-logo" src="logos/eth.png" alt="ETH Zurich"><div class="r-body"><div class="r-role">Introduction to Computational Physics</div><div class="r-extra">ETH Zurich &mdash; stochastic differential equations, multilevel Monte Carlo &middot; slides: <a class="link" href="teaching_slides/SDEs-2026.pdf" target="_blank" rel="noreferrer">SDEs</a>, <a class="link" href="teaching_slides/MLMC-2026.pdf" target="_blank" rel="noreferrer">MLMC</a></div></div><div class="r-date tnum">'26</div></li>
             <li><img class="r-logo" src="logos/eth.png" alt="ETH Zurich"><div class="r-body"><div class="r-role">Introduction to Computational Physics</div><div class="r-extra">ETH Zurich &mdash; Monte Carlo methods &middot; <a class="link" href="teaching_slides/ICP.pdf" target="_blank" rel="noreferrer">slides</a></div></div><div class="r-date tnum">'23&ndash;24</div></li>
             <li><img class="r-logo" src="logos/eth.png" alt="ETH Zurich"><div class="r-body"><div class="r-role">Computational Statistical Physics</div><div class="r-extra">ETH Zurich &mdash; rarefied gas &amp; plasma &middot; <a class="link" href="teaching_slides/CSP.pdf" target="_blank" rel="noreferrer">slides</a></div></div><div class="r-date tnum">'24</div></li>
             <li><img class="r-logo" src="logos/epfl.png" alt="EPFL"><div class="r-body"><div class="r-role">Computational Physics 1 &amp; 2</div><div class="r-extra">EPFL &mdash; advection-diffusion, chaotic systems</div></div><div class="r-date tnum">'20&ndash;21</div></li>
@@ -658,6 +672,42 @@ footer a:hover{ color:var(--accent-ink); }
     });
   }, { threshold: 0.5 });
   videos.forEach(function(v){ io.observe(v); });
+})();
+</script>
+
+<script>
+(function(){
+  var screen = document.getElementById('pcScreen');
+  if(!screen) return;
+  var video = screen.querySelector('video');
+  var toggle = document.getElementById('pcToggle');
+  var progress = document.getElementById('pcProgress');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pausedByUser = reduce;
+
+  video.playbackRate = 1.45;
+  video.addEventListener('play', function(){ video.playbackRate = 1.45; });
+
+  function sync(){
+    screen.classList.toggle('paused', video.paused);
+    toggle.textContent = video.paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', video.paused ? 'Play demo' : 'Pause demo');
+  }
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.addEventListener('timeupdate', function(){
+    if(video.duration) progress.style.width = (100 * video.currentTime / video.duration) + '%';
+  });
+  toggle.addEventListener('click', function(){
+    pausedByUser = !video.paused;
+    if(video.paused) video.play().catch(function(){}); else video.pause();
+  });
+  sync();
+
+  new IntersectionObserver(function(entries){
+    if(pausedByUser) return;
+    if(entries[0].isIntersecting) video.play().catch(function(){}); else video.pause();
+  }, { threshold: 0.25 }).observe(screen);
 })();
 </script>
 
