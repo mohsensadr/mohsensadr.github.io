@@ -1,0 +1,234 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=15mm,right=15mm,top=24mm,bottom=22mm,footskip=10mm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{28,69,173}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,pdfauthor={Mohsen Sadr},pdftitle={CV of Mohsen Sadr}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\pagenumbering{roman}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{CV of Mohsen Sadr, \today}
+\fancyfoot[R]{\thepage}
+
+\newcommand{\cvsection}[1]{\par\needspace{6\baselineskip}\vspace{2.6ex}{\Large #1\par}\nobreak\vspace{0.5ex}\hrule\nobreak\vspace{2ex}}
+\newcommand{\me}{\textbf{Mohsen Sadr}}
+\newcommand{\doi}[1]{\\doi: \href{https://doi.org/#1}{#1}}
+\newcommand{\arxiv}[1]{\\doi: \href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\openreview}[1]{\\doi: \href{https://openreview.net/forum?id=#1}{openreview.net/forum?id=#1}}
+
+\setlist[enumerate]{leftmargin=10mm,itemsep=2.2ex,topsep=0pt,before={\interlinepenalty=10000 }}
+\setlist[itemize]{leftmargin=10mm,topsep=0pt,itemsep=0.7ex,parsep=0pt}
+
+\begin{document}
+
+{\Huge Mohsen Sadr}\par\vspace{1.5ex}
+\hspace{2.5mm}\begin{tabular}[t]{@{}l@{}}
+MIT\\ Department of Mechanical Engineering\\ Cambridge, USA
+\end{tabular}\hfill
+\begin{tabular}[t]{@{}l@{}}
+Website: \href{https://mohsensadr.github.io}{mohsensadr.github.io}\\
+GitHub: \href{https://github.com/mohsensadr}{github.com/mohsensadr}\\
+Email: \href{mailto:msadr@mit.edu}{msadr@mit.edu}\\
+ORCID: \href{https://orcid.org/0000-0003-0241-8163}{0000-0003-0241-8163}
+\end{tabular}\hspace{45mm}
+
+\cvsection{Appointments}
+\hspace{2.5mm}\begin{tabularx}{\dimexpr\linewidth-2.5mm}{@{}l@{\hspace{4mm}}X@{}}
+Feb. 2026 - present: & Founder Fellow, Paul Scherrer Institute, Switzerland.\\ \noalign{\vskip 1.6ex}
+Jul. 2025 - present: & Research Affiliate, MIT, Department of Mechanical Engineering, Cambridge, USA.\newline Collaborators: Prof. Nicolas Hadjiconstantinou and Prof. Kamal Youcef-Toumi\\ \noalign{\vskip 1.6ex}
+Jul. 2023 - Jun. 2025: & Postdoc/Scientist, ETH, Paul Scherrer Institute, Switzerland.\newline Collaborator: Dr. Andreas Adelmann\\ \noalign{\vskip 1.6ex}
+Dec. 2021 - Jun. 2023: & Postdoc Fellow, MIT, Department of Mechanical Engineering, Cambridge, USA.\newline Collaborators: Prof. Nicolas Hadjiconstantinou and Prof. Kamal Youcef-Toumi\\ \noalign{\vskip 1.6ex}
+Oct. 2020 - Nov. 2021: & Scientific Collaborator, EPFL, Swiss Plasma Center, Switzerland.\newline Collaborator: Prof. Laurent Villard
+\end{tabularx}
+
+\cvsection{Education}
+\hspace{2.5mm}\begin{tabularx}{\dimexpr\linewidth-2.5mm}{@{}l@{\hspace{4mm}}X@{}}
+2017 - 2020: & Ph.D. (Dr. rer. nat.) in Applied Mathematics, RWTH Aachen University, Germany.\newline ``\textit{Efficient Monte Carlo description of multi-phase and multi-scale fluid flows in kinetic theory}''\newline Advisers: Prof. Manuel Torrilhon \& Dr. M. Hossein Gorji\\ \noalign{\vskip 1.6ex}
+2014 - 2017: & M.Sc. in Simulation Sciences, RWTH Aachen University, Germany.\newline ``\textit{On the Fokker-Planck description of dense flows}''\\ \noalign{\vskip 1.6ex}
+2009 - 2013: & B.Sc. in Mechanical Engineering, KN Toosi University of Technology, Tehran, Iran.\newline ``\textit{Modeling losses of axial flow compressors by fundamental methods}''
+\end{tabularx}
+
+\cvsection{Peer-reviewed Publications}
+\begin{enumerate}
+\item Victor Windhab, Andreas Adelmann, and \me. VR-PIC: An entropic variance-reduction method for particle-in-cell solutions of the Vlasov-Poisson equation. \textit{Journal of Computational Physics}, 571:115637, 2027.
+\doi{10.1016/j.jcp.2026.115637}
+
+\item \me, Peyman Mohajerin Esfahani, and M. Hossein Gorji. Optimal transportation by orthogonal coupling dynamics. \textit{SIAM Journal on Scientific Computing}, 48(5):C1298--C1326, 2026.
+\doi{10.1137/25M1734555}
+
+\item \me, Tony Tohme, and Kamal Youcef-Toumi. Data-driven discovery of PDEs via the adjoint method. \textit{Transactions on Machine Learning Research}, 2025.
+\openreview{Az3mJ4d1eT}
+
+\item \me, Nicolas G. Hadjiconstantinou, and M. Hossein Gorji. Wasserstein-penalized entropy closure: A use case for stochastic particle methods. \textit{Journal of Computational Physics}, 511:113066, 2024.
+\doi{10.1016/j.jcp.2024.113066}
+
+\item Tony Tohme, \me, Kamal Youcef-Toumi, and Nicolas G. Hadjiconstantinou. MESSY estimation: Maximum-entropy based stochastic and symbolic density estimation. \textit{Transactions on Machine Learning Research}, 2024.
+\openreview{Y2ru0LuQeS}
+
+\item \me\ and Nicolas G. Hadjiconstantinou. Variance reduced particle solution of the Fokker-Planck equation with application to rarefied gas and plasma dynamics. \textit{Journal of Computational Physics}, 492:112402, 2023.
+\doi{10.1016/j.jcp.2023.112402}
+
+\item \me\ and Nicolas G. Hadjiconstantinou. A variance-reduced direct Monte Carlo simulation method for solving the Boltzmann equation over a wide range of rarefaction. \textit{Journal of Computational Physics}, 472:111677, 2023.
+\doi{10.1016/j.jcp.2022.111677}
+
+\item Fabian Mies, \me, and Manuel Torrilhon. An efficient jump-diffusion approximation of the Boltzmann equation. \textit{Journal of Computational Physics}, 490:112308, 2023.
+\doi{10.1016/j.jcp.2023.112308}
+
+\item \me, Alexey Mishchenko, Thomas Hayward-Schneider, Axel Koenies, Alberto Bottino, Alessandro Biancalani, Peter Donnel, Emmanuel Lanti, and Laurent Villard. Linear and nonlinear excitation of TAE modes by external electromagnetic perturbations using ORB5. \textit{Plasma Physics and Controlled Fusion}, 64, 2022.
+\doi{10.1088/1361-6587/ac73eb}
+
+\item \me, Marcel Pfeiffer, and M. Hossein Gorji. Fokker-Planck-Poisson kinetics: multi-phase flow beyond equilibrium. \textit{Journal of Fluid Mechanics}, 920, 2021.
+\doi{10.1017/jfm.2021.461}
+
+\item \me, Qian Wang, and M. Hossein Gorji. Coupling kinetic and continuum using data-driven maximum entropy distribution. \textit{Journal of Computational Physics}, 444:110542, 2021.
+\doi{10.1016/j.jcp.2021.110542}
+
+\item Peter Donnel, Jean Cazabonne, Laurent Villard, Stephan Brunner, Stefano Coda, Joan Decker, Moahan Murugappan, and \me. Quasilinear treatment of wave--particle interactions in the electron cyclotron range and its implementation in a gyrokinetic code. \textit{Plasma Physics and Controlled Fusion}, 63(6):064001, apr 2021.
+\doi{10.1088/1361-6587/abf53f}
+
+\item \me, Manuel Torrilhon, and M. Hossein Gorji. Gaussian process regression for maximum entropy distribution. \textit{Journal of Computational Physics}, 418:109644, 2020.
+\doi{10.1016/j.jcp.2020.109644}
+
+\item \me\ and M. Hossein Gorji. Treatment of long-range interactions arising in the Enskog-Vlasov description of dense fluids. \textit{Journal of Computational Physics}, 378:129--142, 2019.
+\doi{10.1016/j.jcp.2018.11.005}
+
+\item \me\ and M. Hossein Gorji. A continuous stochastic model for non-equilibrium dense gases. \textit{Physics of Fluids}, 29, 2017.
+\doi{10.1063/1.5004409}
+
+\item Sima Farazi, \me, Seongwon Kang, Martin Schiemann, Nikita Vorobiev, Viktor Scherer, and Heinz Pitsch. Resolved simulations of single char particle combustion in a laminar flow field. \textit{Fuel}, 201, 2017.
+\doi{10.1016/j.fuel.2016.11.011}
+\end{enumerate}
+
+\cvsection{Preprints}
+\begin{enumerate}[resume]
+\item Michail Zampetakis, Ryan Sean Ammann, Yuanjie Bi, John Biddiscombe, Pedro Calvo, Carl Jolly, Severin Andrey Klapproth, Alexander Paul Liemen, Sriramkrishnan Muralikrishnan, Chris Rogers, \me, Jonathan Thompson, and Andreas Adelmann. OPALX: A performance-portable framework for particle accelerator simulations. 2026.
+\arxiv{2611.00124}
+
+\item Aaron Nobile, Andreas Adelmann, and \me. Retrieval-augmented generation for scientific code understanding. 2026.
+\arxiv{2609.12190}
+
+\item \me, Emmanuel Lanti, Alexey Mishchenko, Xin Wang, and Laurent Villard. ORB5X: A performance-portable global electromagnetic gyrokinetic PIC code in C++/Kokkos built using Agentic AI. 2026.
+\arxiv{2607.17363}
+
+\item \me\ and Hossein Gorji. Collision-based dynamics for multi-marginal optimal transport. 2024.
+\arxiv{2412.16385}
+
+\item Tony Tohme, Mohammad Javad Khojasteh, \me, Florian Meyer, and Kamal Youcef-Toumi. ISR: Invertible Symbolic Regression. 2024.
+\arxiv{2405.06848}
+\end{enumerate}
+
+\cvsection{Research Interests}
+\begin{itemize}
+\item Diffusion Models, Generative AI, and Optimal Transport
+\item Kinetic Theory
+\item Rarefied Gas and Plasma Dynamics
+\item Variance Reduction for Particle Methods
+\item Nonequilibrium Multiphase Fluid Flows
+\item High Performance Computing
+\end{itemize}
+
+\cvsection{Awards \& Honors}
+\begin{itemize}
+\item 100k CHF Founder Fellowship grant from Paul Scherrer institute and QBIT Captial in 2025.\\
+Title: ``\textit{Physics-based Artificial Intelligence: An End-to-End Optimization Platform for Space and Fusion Industries}''
+\item 1.2m Euro for a project from EUROfusion and SNSF (consortium of national fusion research institutes) in 2021 (associated).\\
+Title: ``\textit{Theory, Simulation, Validation and Verification of Burning Plasma}''
+\item 100k Euro national Walter Benjamin scholarship offered by German research foundation (DFG) in 2020.\\
+Title: ``\textit{Multi-scale description of multi-phase fluid flows using data-driven closures}''
+\item 4k Euro travel grant from German academic exchange service (DAAD) in 2019.\\
+Title: ``\textit{Assessment of Fokker-Planck-Poisson approach for near critical multiphase flows}''
+\end{itemize}
+
+\cvsection{Talks \& Posters in Conferences}
+\begin{itemize}
+\item Particles, Flows \& Maps for Sampling Complex Distributions, Lausanne, Switzerland, November 2025.\\
+Poster: ``\textit{Collision-based dynamics for optimal transport problem with application in generative models}''
+\item 5th Mathematical and Scientific Machine Learning, Naples, Italy, August 2025.\\
+Poster: ``\textit{Collision-based dynamics for multi-marginal optimal transport}''
+\item 30th Biennial Numerical Analysis Conference, Glasgow, UK, June, 2025.\\
+Invited talk: ``\textit{From Variance Reduction to Density Estimation: Interplay of Entropy and Moments}''
+\item 4th Mathematical and Scientific Machine Learning, Providence, USA, June 2023.\\
+Poster: ``\textit{MESSY Estimation: Maximum Entropy based Stochastic and Symbolic densitY Estimation}''
+\item 19th European Fusion Theory Conference, virtual, October 2021.\\
+Posters: ``\textit{Convolution based particle solution to Fokker-Planck type equations}''\\
+\phantom{Posters: }``\textit{Excitation of TAE modes by an electromagnetic antenna using the global gyrokinetic code ORB5}''
+\item 9th International Congress on Industrial and Applied Mathematics, Valencia, Spain, July 2019.\\
+Poster: ``\textit{Monte-Carlo particle methods for non-equilibrium multiphase flows}''
+\item 10th International Conference on Multiphase Flow, Rio de Janeiro, Brazil, May 2019.\\
+Talk: ``\textit{Stochastic particle approach for non-continuum multiphase flows: a study on inverted temperature gradient}''
+\item 3rd European Conference on Non-Equilibrium Gas Flows, Strasbourg, France, February 2018.\\
+Talk: ``\textit{A Fokker-Planck description of dense fluid flows}''
+\end{itemize}
+
+\cvsection{Relevant Skills}
+\begin{itemize}[label=-]
+\item Programming Knowledge: C, C++, Fortran, Python, PyTorch, TensorFlow, OpenMP, MPI \& MATLAB.
+\item Languages: English (professional), German (basic) \& Persian (native).
+\end{itemize}
+
+\cvsection{Review Duties}
+I am an active reviewer for the following journals:
+\begin{enumerate}[itemsep=0.4ex,topsep=0.6ex]
+\item Journal of Computational Physics
+\item Physics of Fluids
+\item Nature: Scientific Reports
+\item Computer Physics Communications
+\item Communications in Nonlinear Science \& Numerical Simulation
+\item International Conference on Learning Representations (ICLR)
+\item Advanced Powder Technology
+\item Applied Sciences
+\item Meccanica
+\item Photonics
+\end{enumerate}
+
+\cvsection{Extracurricular Activities}
+\begin{itemize}[label=-]
+\item Organizing seminars of Laboratory for Simulation and Modelling at Paul Scherrer Institute (2024).
+\item Secretary of the Society for Industrial and Applied Mathematics (SIAM) in Aachen (2017-2018).
+\end{itemize}
+
+\newcommand{\course}[3]{#1 & #2\newline #3\\ \noalign{\vskip 1.6ex}}
+\newenvironment{courses}{\hspace{2.5mm}\tabularx{\dimexpr\linewidth-2.5mm}{@{}p{16mm}@{\hspace{4mm}}X@{}}}{\endtabularx}
+
+\cvsection{Lecturing Assistance}
+\textbf{ETH, Switzerland}\par\vspace{1.4ex}
+\begin{courses}
+\course{2024:}{Computational Statistical Physics}{- Direct Simulation Monte Carlo (DSMC)\newline - Variance reduced DSMC\newline - Collisions under Coulomb potential}
+\course{2023/24:}{Introduction to Computational Physics}{- Monte Carlo methods\newline - Variance reduction\newline - Multi Level Monte Carlo method}
+\end{courses}
+
+\cvsection{Teaching Assistance}
+\textbf{EPFL, Switzerland}\par\vspace{1.4ex}
+\begin{courses}
+\course{2021:}{Computational Physics 2}{- Advection-diffusion equation\newline - Schr\"odinger equation}
+\course{2020/21:}{Computational Physics 1}{- Numerics of nonlinear dynamics\newline - Analyzing chaotic systems}
+\end{courses}
+
+\needspace{7\baselineskip}\vspace{1ex}\textbf{RWTH Aachen, Germany}\par\vspace{1.4ex}
+\begin{courses}
+\course{2019:}{Mathematical Foundations 4}{- Fundamental solution of PDEs\newline - Fourier transformation}
+\course{2018/19:}{Mathematical Foundations 5}{- Finite volume and element methods\newline - Hyperbolic conservation laws}
+\course{2018:}{Mathematical Foundations 2}{- Numerical integration}
+\course{2017/18:}{Mathematical Foundations 1}{- Linear algebra\newline - Iterative solvers}
+\end{courses}
+
+\cvsection{Supervised Students}
+\begin{itemize}
+\item Caspar Schucan, B.Sc. student, ETH, Switzerland (2025).
+\item Victor Windhab, M.Sc. student, ETH, Switzerland (2025).
+\item Alexander Liemen, M.Sc. student, ETH, Switzerland (2024).
+\item Tony Tohme, Ph.D. student, MIT, Department of Mechanical Engineering, USA (2023).
+\item Evan Massaro, Ph.D. student, MIT, Department of Mechanical Engineering, USA (2022).
+\item Felix Wilm, M.Sc. student, RWTH Aachen University, Germany (2019).
+\end{itemize}
+
+\end{document}

@@ -231,6 +231,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 1rem)}
 .g-desc{ color:var(--ink-soft); font-size:.9rem; }
 
 /* ---------- publications ---------- */
+.pub-cols{ display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(2rem,5vw,4rem); align-items:start; }
 .pub-cat{ margin-top:2.75rem; }
 .pub-cat:first-child{ margin-top:0; }
 .pub-cat > .eyebrow{ display:block; margin-bottom:.9rem; }
@@ -269,6 +270,8 @@ footer a:hover{ color:var(--accent-ink); }
   .feature-head{ grid-template-columns:1fr; align-items:start; }
   .work-row.rev .work-media, .work-row.rev .work-copy{ order:initial; }
   .dual{ grid-template-columns:1fr; gap:2.5rem; }
+  .pub-cols{ grid-template-columns:1fr; }
+  .pub-col + .pub-col{ margin-top:2.75rem; }
   .grants li{ flex-direction:column; gap:.2rem; }
 }
 @media (prefers-reduced-motion: reduce){
@@ -449,9 +452,11 @@ footer a:hover{ color:var(--accent-ink); }
   </section>
 
   <section id="publications" class="block block-tint">
-    <div class="container measure">
+    <div class="container">
       <div class="section-head"><h2>Publications</h2><span class="idx tnum">21 papers</span></div>
 
+      <div class="pub-cols">
+      <div class="pub-col">
       <div class="pub-cat">
         <span class="eyebrow">AI for scientific software</span>
         <ul>
@@ -481,6 +486,8 @@ footer a:hover{ color:var(--accent-ink); }
         </ul>
       </div>
 
+      </div>
+      <div class="pub-col">
       <div class="pub-cat">
         <span class="eyebrow">Variance reduction</span>
         <ul>
@@ -507,6 +514,8 @@ footer a:hover{ color:var(--accent-ink); }
           <li><div class="pub-row"><span class="pub-num tnum">20</span><div><p class="pub-title">Sadr, Gorji &mdash; &ldquo;Collision-based dynamics for multi-marginal optimal transport&rdquo;</p><p class="pub-meta">arXiv:2412.16385 &middot; 2025</p><div class="pub-links"><a class="chip" href="https://arxiv.org/abs/2412.16385" target="_blank" rel="noreferrer">Preprint</a><a class="chip" href="https://github.com/mohsensadr/collisional_ot" target="_blank" rel="noreferrer">Code</a></div></div></div></li>
           <li><div class="pub-row"><span class="pub-num tnum">21</span><div><p class="pub-title">Sadr, Hadjiconstantinou, Gorji &mdash; &ldquo;Wasserstein-penalized entropy closure: a use case for stochastic particle methods&rdquo;</p><p class="pub-meta">Journal of Computational Physics &middot; 2024</p><div class="pub-links"><a class="chip" href="https://doi.org/10.1016/j.jcp.2024.113066" target="_blank" rel="noreferrer">Elsevier</a><a class="chip" href="https://arxiv.org/abs/2306.04120" target="_blank" rel="noreferrer">Preprint</a></div></div></div></li>
         </ul>
+      </div>
+      </div>
       </div>
     </div>
   </section>
